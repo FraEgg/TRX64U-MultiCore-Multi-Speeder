@@ -8,7 +8,8 @@ The C64 core of TRX64 Ultimate for the **C64 Ultimate (C64U)** and the **Ultimat
 **1541 Multi-Speeder V3 (512 KB)** in drive A: eight ROM banks, 512 KB of RAM in the drive, a 6821 PIA, bank switching with
 `n@RNROM`, and the parallel cable between the user port and the drive.
 
-The Multi-Speeder cores are by **Frank Eggen**, who also designed the 1541 Multi-Speeder hardware they emulate.
+The Multi-Speeder cores are by **Frank Eggen**, who also designed the 1541 Multi-Speeder hardware they emulate. The main page of the
+Multi-Speeder project is [Switchless-Multi-Speeder-Project](https://github.com/FraEgg/Switchless-Multi-Speeder-Project).
 
 These cores are based on [TRX64U MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) by Jondalar: they are made for it and
 run under it. The Multi-Speeder is an addition to that project's C64 core; all credit for MultiCore and the core itself goes to its
@@ -64,7 +65,8 @@ Der C64-Core von TRX64 Ultimate für den **C64 Ultimate (C64U)** und den **Ultim
 **1541 Multi-Speeder V3 (512 KB)** im Laufwerk A: acht ROM-Bänke, 512 KB RAM im Laufwerk, eine PIA 6821, Bankumschaltung mit
 `n@RNROM` und das Parallelkabel zwischen Userport und Laufwerk.
 
-Urheber der Multi-Speeder-Cores ist **Frank Eggen**, von dem auch die nachgebildete Hardware des 1541 Multi-Speeders stammt.
+Urheber der Multi-Speeder-Cores ist **Frank Eggen**, von dem auch die nachgebildete Hardware des 1541 Multi-Speeders stammt. Die Hauptseite
+des Multi-Speeder-Projekts ist [Switchless-Multi-Speeder-Project](https://github.com/FraEgg/Switchless-Multi-Speeder-Project).
 
 Diese Cores entstehen auf Basis von [TRX64U MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) von Jondalar: Sie sind dafür
 gemacht und laufen darunter. Der Multi-Speeder ist eine Ergänzung zum C64-Core dieses Projekts; die Anerkennung für MultiCore und den
