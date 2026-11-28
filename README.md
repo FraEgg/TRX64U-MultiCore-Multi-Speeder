@@ -1,0 +1,69 @@
+<p align="center"><img src="img/Multi-Speeder_Logo.png" width="320" alt="Multi-Speeder"></p>
+
+# TRX64 C64-MS
+
+*Deutsch weiter unten.*
+
+The C64 core of TRX64 Ultimate for the **C64 Ultimate (C64U)** and the **Ultimate 64 Elite II (U64E-II)**, extended by the
+**1541 Multi-Speeder V3 (512 KB)** in drive A: eight ROM banks, 512 KB of RAM in the drive, a 6821 PIA, bank switching with
+`n@RNROM`, and the parallel cable between the user port and the drive.
+
+This repository holds the ready-made core and its documentation.
+
+| Folder | Content |
+|---|---|
+| `cores/` | the core file `TRX64_C64-MS_<version>.cor` and its `SHA256SUMS`; the same file for C64U and U64E-II |
+| `docs/` | the manual in English and German, as PDF and ODT |
+
+## Quick start
+
+1. The device runs TRX64U MultiCore 0.2.1 (an Elite II needs the XC7A50T FPGA, as MultiCore does).
+2. Copy the `.cor` file to `/USB1/cores/` on the USB stick and start the core "TRX64 C64-MS" from the MultiCore menu.
+3. Copy your 512 KB Multi-Speeder image (`C1541_29F040.BIN`) to the stick, select it in the file browser, press F3 and choose
+   "Set as Multi-Speeder ROM".
+
+The manual in `docs/` has the details. ROM images are not part of this repository.
+
+## State
+
+Tested on an Ultimate 64 Elite II under MultiCore 0.2.1. Not yet tried on a C64 Ultimate itself.
+
+## Licence and source
+
+The core is free software under the GNU General Public License, version 3 or later (`LICENSE`). It is built from
+[TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) (branch `integration`, commit `8e0bf55`) with the Multi-Speeder
+changes; the complete corresponding source code is available from the author of this repository on request.
+
+---
+
+# TRX64 C64-MS (Deutsch)
+
+Der C64-Core von TRX64 Ultimate für den **C64 Ultimate (C64U)** und den **Ultimate 64 Elite II (U64E-II)**, erweitert um den
+**1541 Multi-Speeder V3 (512 KB)** im Laufwerk A: acht ROM-Bänke, 512 KB RAM im Laufwerk, eine PIA 6821, Bankumschaltung mit
+`n@RNROM` und das Parallelkabel zwischen Userport und Laufwerk.
+
+Dieses Repository enthält den fertigen Core und seine Dokumentation.
+
+| Ordner | Inhalt |
+|---|---|
+| `cores/` | die Core-Datei `TRX64_C64-MS_<Version>.cor` mit `SHA256SUMS`; dieselbe Datei für C64U und U64E-II |
+| `docs/` | die Anleitung in Deutsch und Englisch, als PDF und ODT |
+
+## Kurzanleitung
+
+1. Auf dem Gerät läuft TRX64U MultiCore 0.2.1 (ein Elite II braucht dafür das FPGA XC7A50T).
+2. Die `.cor`-Datei nach `/USB1/cores/` auf den USB-Stick kopieren und im MultiCore-Menü den Core „TRX64 C64-MS“ starten.
+3. Das 512-KB-Image des Multi-Speeders (`C1541_29F040.BIN`) auf den Stick kopieren, im Dateibrowser auswählen, F3 drücken und
+   „Set as Multi-Speeder ROM“ wählen.
+
+Einzelheiten stehen in der Anleitung unter `docs/`. ROM-Images gehören nicht zu diesem Repository.
+
+## Stand
+
+Erprobt auf einem Ultimate 64 Elite II unter MultiCore 0.2.1. Auf einem C64 Ultimate selbst noch nicht getestet.
+
+## Lizenz und Quellcode
+
+Der Core ist freie Software unter der GNU General Public License, Version 3 oder später (`LICENSE`). Er entsteht aus
+[TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) (Zweig `integration`, Commit `8e0bf55`) mit den
+Multi-Speeder-Änderungen; den vollständigen zugehörigen Quellcode gibt es auf Anfrage beim Autor dieses Repositorys.
