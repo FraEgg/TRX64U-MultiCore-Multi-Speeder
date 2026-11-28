@@ -22,6 +22,18 @@ This repository holds the ready-made core, its documentation and its source code
 | `docs/` | the manual in English and German, as PDF and ODT |
 | `source/` | the complete source code of the core: the TRX64-Ultimate tree with the Multi-Speeder changes |
 
+## Download
+
+The version of a core follows the version of TRX64U MultiCore it is made for: `0.2.1-ms1` is the first Multi-Speeder core for
+MultiCore 0.2.1. The number after `ms` counts the Multi-Speeder releases for that MultiCore version.
+
+| Version | For MultiCore | Core file (C64U and U64E-II) | SHA-256 |
+|---|---|---|---|
+| 0.2.1-ms1 | [0.2.1](https://github.com/Jondalar/TRX64U-MultiCore/tree/v0.2.1) | [TRX64_C64-MS_0.2.1-ms1.cor](cores/TRX64_C64-MS_0.2.1-ms1.cor) | `d02ea35798a80846ae8e8d84abebfcdfe04da15d6af826cba419831b5a330ee5` |
+
+On the file's page, use the download button ("Download raw file"). The manual: [English PDF](docs/Multi-Speeder_C64U_U64E-II_Manual_EN.pdf),
+[German PDF](docs/Multi-Speeder_C64U_U64E-II_Anleitung_DE.pdf).
+
 ## Quick start
 
 1. The device runs TRX64U MultiCore 0.2.1 (an Elite II needs the XC7A50T FPGA, as MultiCore does).
@@ -65,6 +77,18 @@ Dieses Repository enthält den fertigen Core, seine Dokumentation und seinen Que
 | `cores/` | die Core-Datei `TRX64_C64-MS_<Version>.cor` mit `SHA256SUMS`; dieselbe Datei für C64U und U64E-II |
 | `docs/` | die Anleitung in Deutsch und Englisch, als PDF und ODT |
 | `source/` | der vollständige Quellcode des Cores: der TRX64-Ultimate-Baum mit den Multi-Speeder-Änderungen |
+
+## Download
+
+Die Version eines Cores folgt der Version von TRX64U MultiCore, für die er gemacht ist: `0.2.1-ms1` ist der erste
+Multi-Speeder-Core für MultiCore 0.2.1. Die Zahl hinter `ms` zählt die Multi-Speeder-Ausgaben zu dieser MultiCore-Version.
+
+| Version | Für MultiCore | Core-Datei (C64U und U64E-II) | SHA-256 |
+|---|---|---|---|
+| 0.2.1-ms1 | [0.2.1](https://github.com/Jondalar/TRX64U-MultiCore/tree/v0.2.1) | [TRX64_C64-MS_0.2.1-ms1.cor](cores/TRX64_C64-MS_0.2.1-ms1.cor) | `d02ea35798a80846ae8e8d84abebfcdfe04da15d6af826cba419831b5a330ee5` |
+
+Auf der Seite der Datei den Download-Knopf („Download raw file“) benutzen. Die Anleitung: [deutsches PDF](docs/Multi-Speeder_C64U_U64E-II_Anleitung_DE.pdf),
+[englisches PDF](docs/Multi-Speeder_C64U_U64E-II_Manual_EN.pdf).
 
 ## Kurzanleitung
 
