@@ -42,7 +42,8 @@ On the file's page, use the download button ("Download raw file"). The manual: [
 3. Copy your 512 KB Multi-Speeder image (`C1541_29F040.BIN`) to the stick, select it in the file browser, press F3 and choose
    "Set as Multi-Speeder ROM".
 
-The manual in `docs/` has the details. ROM images are not part of this repository.
+The manual in `docs/` has the details. ROM images are not part of this repository; `C1541_29F040.BIN` is in the
+[`rom` folder of the 1541 Multi-Speeder repository](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1541/tree/main/rom).
 
 ## State
 
@@ -99,7 +100,8 @@ Auf der Seite der Datei den Download-Knopf („Download raw file“) benutzen. D
 3. Das 512-KB-Image des Multi-Speeders (`C1541_29F040.BIN`) auf den Stick kopieren, im Dateibrowser auswählen, F3 drücken und
    „Set as Multi-Speeder ROM“ wählen.
 
-Einzelheiten stehen in der Anleitung unter `docs/`. ROM-Images gehören nicht zu diesem Repository.
+Einzelheiten stehen in der Anleitung unter `docs/`. ROM-Images gehören nicht zu diesem Repository; `C1541_29F040.BIN` liegt im
+[Ordner `rom` des 1541-Multi-Speeder-Repositorys](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1541/tree/main/rom).
 
 ## Stand
 
