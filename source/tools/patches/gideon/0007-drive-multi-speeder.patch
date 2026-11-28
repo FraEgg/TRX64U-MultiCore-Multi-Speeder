@@ -1,0 +1,253 @@
+Drive 1541: the hooks of the Multi-Speeder V3 (designs/c64_basic/ms1541.vhd, Frank Eggen's 8x ROM / 512 KB RAM / PIA
+speeder) in cpu_part_1541 - its address decoder in front of the memory access, the PIA beside the VIAs, the drive reset
+and the LED of a bank change - and its ports through c1541_drive. Off (ms_enable = 0) the drive is as before.
+
+--- a/fpga/1541/vhdl_source/c1541_drive.vhd
++++ b/fpga/1541/vhdl_source/c1541_drive.vhd
+@@ -14,7 +14,8 @@ generic (
+     g_cpu_tag       : std_logic_vector(7 downto 0) := X"04";
+     g_audio         : boolean := true;
+     g_audio_base    : unsigned(27 downto 0) := X"0030000";
+-    g_ram_base      : unsigned(27 downto 0) := X"0060000" );
++    g_ram_base      : unsigned(27 downto 0) := X"0060000";
++    g_ms_cycles_per_ms : natural := 1000 );
+ port (
+     clock           : in  std_logic;
+     reset           : in  std_logic;
+@@ -63,6 +64,18 @@ port (
+     via1_cb1_i      : in  std_logic;
+     via1_cb1_t      : out std_logic;
+ 
++    -- Multi-Speeder V3 (ms1541.vhd, patch 0007)
++    ms_enable       : in  std_logic := '0';
++    ms_bank_wr      : in  std_logic := '0';
++    ms_bank_in      : in  std_logic_vector(2 downto 0) := "000";
++    ms_status       : out std_logic_vector(7 downto 0);
++    ms_pa_o         : out std_logic_vector(7 downto 0);
++    ms_pa_t         : out std_logic_vector(7 downto 0);
++    ms_pa_i         : in  std_logic_vector(7 downto 0) := X"FF";
++    ms_ca1_i        : in  std_logic := '1';
++    ms_ca2_o        : out std_logic;
++    ms_ca2_t        : out std_logic;
++
+     -- LED
+     act_led_n       : out std_logic;
+     motor_led_n     : out std_logic;
+@@ -171,7 +184,8 @@ begin
+     i_cpu: entity work.cpu_part_1541
+     generic map (
+         g_tag          => g_cpu_tag,
+-        g_ram_base     => g_ram_base )
++        g_ram_base     => g_ram_base,
++        g_ms_cycles_per_ms => g_ms_cycles_per_ms )
+     port map (
+         clock       => clock,
+         falling     => cpu_clock_en,
+@@ -225,6 +239,19 @@ begin
+         via1_cb1_i      => via1_cb1_i,
+         via1_cb1_t      => via1_cb1_t,
+         
++        -- Multi-Speeder
++        sys_reset       => reset,
++        ms_enable       => ms_enable,
++        ms_bank_wr      => ms_bank_wr,
++        ms_bank_in      => ms_bank_in,
++        ms_status       => ms_status,
++        ms_pa_o         => ms_pa_o,
++        ms_pa_t         => ms_pa_t,
++        ms_pa_i         => ms_pa_i,
++        ms_ca1_i        => ms_ca1_i,
++        ms_ca2_o        => ms_ca2_o,
++        ms_ca2_t        => ms_ca2_t,
++
+         -- other
+         act_led         => act_led_n );
+     
+--- a/fpga/1541/vhdl_source/cpu_part_1541.vhd
++++ b/fpga/1541/vhdl_source/cpu_part_1541.vhd
+@@ -8,7 +8,8 @@ use work.mem_bus_pkg.all;
+ entity cpu_part_1541 is
+ generic (
+     g_tag       : std_logic_vector(7 downto 0) := X"02";
+-    g_ram_base  : unsigned(27 downto 0) := X"0060000" );
++    g_ram_base  : unsigned(27 downto 0) := X"0060000";
++    g_ms_cycles_per_ms : natural := 1000 );
+ port (
+     clock       : in  std_logic;
+     falling     : in  std_logic;
+@@ -62,6 +63,19 @@ port (
+     drv_rdata       : in  std_logic_vector(7 downto 0);
+     drv_wdata       : out std_logic_vector(7 downto 0);
+     
++    -- Multi-Speeder V3 (ms1541.vhd, patch 0007): off unless ms_enable
++    sys_reset       : in  std_logic := '0';
++    ms_enable       : in  std_logic := '0';
++    ms_bank_wr      : in  std_logic := '0';
++    ms_bank_in      : in  std_logic_vector(2 downto 0) := "000";
++    ms_status       : out std_logic_vector(7 downto 0);
++    ms_pa_o         : out std_logic_vector(7 downto 0);
++    ms_pa_t         : out std_logic_vector(7 downto 0);
++    ms_pa_i         : in  std_logic_vector(7 downto 0) := X"FF";
++    ms_ca1_i        : in  std_logic := '1';
++    ms_ca2_o        : out std_logic;
++    ms_ca2_t        : out std_logic;
++
+     act_led         : out std_logic );
+     
+ end cpu_part_1541;
+@@ -112,6 +126,20 @@ architecture structural of cpu_part_1541 is
+     type   t_mem_state  is (idle, newcycle, extcycle);
+     signal mem_state    : t_mem_state;
+ 
++    -- Multi-Speeder
++    signal reset_i          : std_logic;
++    signal ms_reset         : std_logic;
++    signal ms_board         : std_logic;
++    signal ms_rom           : std_logic;
++    signal ms_ram           : std_logic;
++    signal ms_pia           : std_logic;
++    signal ms_addr          : unsigned(25 downto 0);
++    signal ms_pia_data      : std_logic_vector(7 downto 0);
++    signal ms_led_on        : std_logic;
++    signal ms_led_off       : std_logic;
++    signal pia_select       : std_logic;
++    signal act_led_i        : std_logic;
++
+     -- "old" style signals
+     signal mem_request     : std_logic;
+     signal mem_addr        : unsigned(25 downto 0);
+@@ -135,7 +163,7 @@ begin
+     port map (
+         cpu_clk     => clock,
+         cpu_clk_en  => cpu_clk_en,
+-        cpu_reset   => reset,    
++        cpu_reset   => reset_i,
+     
+         cpu_write   => cpu_write,
+         
+@@ -170,7 +198,7 @@ begin
+         clock       => clock,
+         falling     => cpu_clk_en,
+         rising      => cpu_rising,
+-        reset       => reset,
++        reset       => reset_i,
+                                 
+         addr        => cpu_addr(3 downto 0),
+         wen         => via1_wen,
+@@ -209,7 +237,7 @@ begin
+         clock       => clock,
+         falling     => cpu_clk_en,
+         rising      => cpu_rising,
+-        reset       => reset,
++        reset       => reset_i,
+                                 
+         addr        => cpu_addr(3 downto 0),
+         wen         => via2_wen,
+@@ -249,13 +277,46 @@ begin
+     mem_busy   <= '0' when mem_state = idle else '1';
+ 
+     bank_is_ram_i <= bank_is_ram & '0';
++
++    reset_i <= reset or ms_reset;
++
++    i_ms: entity work.ms1541
++    generic map (
++        g_cycles_per_ms => g_ms_cycles_per_ms )
++    port map (
++        clock       => clock,
++        reset       => sys_reset,
++        cpu_reset   => reset_i,
++        cycle_end   => cpu_clk_en,
++        power       => power,
++        enable      => ms_enable,
++        bank_wr     => ms_bank_wr,
++        bank_in     => ms_bank_in,
++        status      => ms_status,
++        cpu_addr    => cpu_addr(15 downto 0),
++        cpu_write   => cpu_write,
++        cpu_wdata   => cpu_wdata,
++        cpu_rdata   => cpu_rdata,
++        sel_board   => ms_board,
++        sel_rom     => ms_rom,
++        sel_ram     => ms_ram,
++        sel_pia     => ms_pia,
++        mem_addr    => ms_addr,
++        pia_rdata   => ms_pia_data,
++        pa_o        => ms_pa_o,
++        pa_t        => ms_pa_t,
++        pa_i        => ms_pa_i,
++        ca1_i       => ms_ca1_i,
++        ca2_o       => ms_ca2_o,
++        ca2_t       => ms_ca2_t,
++        drive_reset => ms_reset,
++        led_on      => ms_led_on,
++        led_off     => ms_led_off );
+     
+     -- Fetch ROM byte
+     process(clock)
+     begin
+         if rising_edge(clock) then
+-            mem_addr(25 downto 16) <= g_ram_base(25 downto 16);
+-            
+             case mem_state is
+             when idle =>
+                 if cpu_clk_en = '1' then
+@@ -263,11 +324,25 @@ begin
+                 end if;
+             
+             when newcycle => -- we have a new address now
++                mem_addr(25 downto 16) <= g_ram_base(25 downto 16);
+                 mem_addr(15 downto  0) <= unsigned(cpu_addr(15 downto 0));
+                 io_select <= '0'; -- not active
++                pia_select <= '0';
+ 
++                -- Multi-Speeder: everything from $2000 on is its ROM, its RAM or its PIA
++                if ms_enable = '1' and ms_board = '0' then
++                    if ms_pia = '1' then
++                        pia_select <= '1';
++                        mem_state  <= idle;
++                    elsif ms_ram = '1' or cpu_write = '0' then
++                        mem_addr    <= ms_addr;
++                        mem_request <= '1';
++                        mem_state   <= extcycle;
++                    else -- writing to rom -> ignore
++                        mem_state  <= idle;
++                    end if;
+                 -- Start by checking whether it is an extended RAM block
+-                if bank_is_ram_i(to_integer(unsigned(cpu_addr(15 downto 13))))='1' then
++                elsif bank_is_ram_i(to_integer(unsigned(cpu_addr(15 downto 13))))='1' then
+                     mem_request <= '1';
+                     mem_state   <= extcycle;
+                 elsif cpu_addr(15) = '1' then -- ROM Area, which is not overridden as RAM
+@@ -303,8 +378,9 @@ begin
+                 null;
+             end case;                        
+ 
+-            if reset='1' then
++            if reset_i='1' then
+                 io_select   <= '0';
++                pia_select  <= '0';
+                 mem_request <= '0';
+                 mem_state   <= idle;
+             end if;
+@@ -320,7 +396,8 @@ begin
+         via2_data when "111",
+         X"FF"     when others;
+ 
+-    cpu_rdata <= io_rdata when io_select='1' else ext_rdata;
++    cpu_rdata <= ms_pia_data when pia_select='1' else
++                 io_rdata when io_select='1' else ext_rdata;
+ 
+     via1_wen <= '1' when cpu_write='1' and io_select='1' and cpu_addr(12 downto 10)="110" else '0';
+     via1_ren <= '1' when cpu_write='0' and io_select='1' and cpu_addr(12 downto 10)="110" else '0';
+@@ -363,7 +440,9 @@ begin
+     via2_cb2_i       <= via2_cb2_o       or not via2_cb2_t;
+     via2_ca2_i       <= via2_ca2_o       or not via2_ca2_t;
+     
+-    act_led      <= not (via2_port_b_o(3) or not via2_port_b_t(3)) or not power;
++    act_led_i    <= not (via2_port_b_o(3) or not via2_port_b_t(3)) or not power;
++    act_led      <= '0' when ms_led_on = '1' else
++                    '1' when ms_led_off = '1' else act_led_i;
+     mode         <= via2_cb2_i;
+     step(0)      <= via2_port_b_o(0) or not via2_port_b_t(0);
+     step(1)      <= via2_port_b_o(1) or not via2_port_b_t(1);
