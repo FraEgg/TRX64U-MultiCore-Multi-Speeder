@@ -8,6 +8,10 @@ The C64 core of TRX64 Ultimate for the **C64 Ultimate (C64U)** and the **Ultimat
 **1541 Multi-Speeder V3 (512 KB)** in drive A: eight ROM banks, 512 KB of RAM in the drive, a 6821 PIA, bank switching with
 `n@RNROM`, and the parallel cable between the user port and the drive.
 
+These cores are based on [TRX64U MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) by Jondalar: they are made for it and
+run under it. The Multi-Speeder is an addition to that project's C64 core; all credit for MultiCore and the core itself goes to its
+authors.
+
 This repository holds the ready-made core, its documentation and its source code.
 
 | Folder | Content |
@@ -31,7 +35,8 @@ Tested on an Ultimate 64 Elite II under MultiCore 0.2.1. Not yet tried on a C64 
 
 ## Licence and source
 
-The core is free software under the GNU General Public License, version 3 or later (`LICENSE`). It is built from
+The core is free software under the GNU General Public License, version 3 or later (`LICENSE`). It is based on
+[TRX64U MultiCore](https://github.com/Jondalar/TRX64U-MultiCore); the source of its C64 core is
 [TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) (branch `integration`, commit `8e0bf55`) with the Multi-Speeder
 changes. The complete corresponding source code is in `source/`; `source/MULTI-SPEEDER.patch` shows the Multi-Speeder changes alone, as
 the difference to that commit. How to build is described in `source/BUILD.md` and `source/software/trx64u/README.md`.
@@ -43,6 +48,10 @@ the difference to that commit. How to build is described in `source/BUILD.md` an
 Der C64-Core von TRX64 Ultimate für den **C64 Ultimate (C64U)** und den **Ultimate 64 Elite II (U64E-II)**, erweitert um den
 **1541 Multi-Speeder V3 (512 KB)** im Laufwerk A: acht ROM-Bänke, 512 KB RAM im Laufwerk, eine PIA 6821, Bankumschaltung mit
 `n@RNROM` und das Parallelkabel zwischen Userport und Laufwerk.
+
+Diese Cores entstehen auf Basis von [TRX64U MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) von Jondalar: Sie sind dafür
+gemacht und laufen darunter. Der Multi-Speeder ist eine Ergänzung zum C64-Core dieses Projekts; die Anerkennung für MultiCore und den
+Core selbst gebührt dessen Autoren.
 
 Dieses Repository enthält den fertigen Core, seine Dokumentation und seinen Quellcode.
 
@@ -67,7 +76,8 @@ Erprobt auf einem Ultimate 64 Elite II unter MultiCore 0.2.1. Auf einem C64 Ulti
 
 ## Lizenz und Quellcode
 
-Der Core ist freie Software unter der GNU General Public License, Version 3 oder später (`LICENSE`). Er entsteht aus
+Der Core ist freie Software unter der GNU General Public License, Version 3 oder später (`LICENSE`). Er entsteht auf Basis von
+[TRX64U MultiCore](https://github.com/Jondalar/TRX64U-MultiCore); der Quellcode seines C64-Cores ist
 [TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) (Zweig `integration`, Commit `8e0bf55`) mit den
 Multi-Speeder-Änderungen. Der vollständige zugehörige Quellcode liegt in `source/`; `source/MULTI-SPEEDER.patch` zeigt allein die
 Multi-Speeder-Änderungen als Unterschied zu diesem Commit. Der Bau ist in `source/BUILD.md` und `source/software/trx64u/README.md`
