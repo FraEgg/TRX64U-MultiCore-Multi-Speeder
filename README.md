@@ -20,7 +20,7 @@ This repository holds the ready-made core, its documentation and its source code
 | Folder | Content |
 |---|---|
 | `cores/` | the core file `TRX64_C64-MS_<version>.cor` and its `SHA256SUMS`; the same file for C64U and U64E-II |
-| `docs/` | the manual in English and German, as PDF and ODT |
+| `docs/` | the manual in English and German, as PDF |
 | `source/` | the complete source code of the core: the TRX64-Ultimate tree with the Multi-Speeder changes |
 
 ## Download
@@ -78,7 +78,7 @@ Dieses Repository enthält den fertigen Core, seine Dokumentation und seinen Que
 | Ordner | Inhalt |
 |---|---|
 | `cores/` | die Core-Datei `TRX64_C64-MS_<Version>.cor` mit `SHA256SUMS`; dieselbe Datei für C64U und U64E-II |
-| `docs/` | die Anleitung in Deutsch und Englisch, als PDF und ODT |
+| `docs/` | die Anleitung in Deutsch und Englisch, als PDF |
 | `source/` | der vollständige Quellcode des Cores: der TRX64-Ultimate-Baum mit den Multi-Speeder-Änderungen |
 
 ## Download
